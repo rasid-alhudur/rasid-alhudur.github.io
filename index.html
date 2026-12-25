@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>راصد الحضور — رصد الغياب بالصوت في 3 ثوانٍ</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; background:#f4f8f7; color:#0f172a; font-family:'Cairo', sans-serif; line-height:1.75; }
+  .hero { background: linear-gradient(145deg, #072E26 0%, #0A5D49 60%, #147E74 100%); color:#fff; padding:48px 20px 56px; text-align:center; }
+  .wrap { max-width:960px; margin:0 auto; }
+  .logo-box { display:inline-flex; align-items:center; gap:14px; margin-bottom:18px; }
+  .logo-box span { font-size:28px; font-weight:800; letter-spacing:-0.3px; }
+  .hero h1 { font-size:clamp(26px, 5vw, 40px); margin:8px 0 14px; font-weight:800; line-height:1.35; }
+  .hero p { font-size:17px; color:#d1fae5; max-width:680px; margin:0 auto 26px; }
+  .cta-row { display:flex; justify-content:center; gap:12px; flex-wrap:wrap; }
+  .btn-gold { background:#f59e0b; color:#062922; padding:13px 28px; border-radius:14px; font-weight:800; text-decoration:none; font-size:16px; box-shadow:0 8px 22px rgba(245,158,11,0.3); }
+  .btn-outline { border:1.5px solid rgba(255,255,255,0.45); color:#fff; padding:12px 24px; border-radius:14px; font-weight:700; text-decoration:none; font-size:15px; }
+  .section { padding:44px 20px; }
+  .section-title { text-align:center; font-size:24px; font-weight:800; color:#0A5D49; margin:0 0 28px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:16px; }
+  .card { background:#fff; border:1px solid #e2e8f0; border-radius:18px; padding:22px; box-shadow:0 4px 14px rgba(15,23,42,0.04); }
+  .card h3 { margin:0 0 8px; font-size:17px; color:#0f172a; font-weight:800; }
+  .card p { margin:0; font-size:14.5px; color:#475569; }
+  .pricing { display:grid; grid-template-columns:repeat(auto-fit, minmax(270px, 1fr)); gap:20px; max-width:720px; margin:0 auto; }
+  .plan { background:#fff; border:2px solid #e2e8f0; border-radius:20px; padding:26px; text-align:center; position:relative; }
+  .plan.featured { border-color:#f59e0b; box-shadow:0 12px 28px rgba(10,93,73,0.12); }
+  .badge { position:absolute; top:-13px; left:50%; transform:translateX(-50%); background:#f59e0b; color:#062922; font-size:12px; font-weight:800; padding:4px 14px; border-radius:999px; white-space:nowrap; }
+  .price { font-size:38px; font-weight:800; color:#0A5D49; margin:10px 0 4px; }
+  .old-price { text-decoration:line-through; color:#94a3b8; font-size:16px; }
+  .plan ul { list-style:none; padding:0; margin:16px 0 22px; font-size:14.5px; color:#334155; }
+  .plan li { margin:6px 0; }
+  .plan a { display:block; background:#0A5D49; color:#fff; padding:12px; border-radius:12px; text-decoration:none; font-weight:800; }
+  .plan.featured a { background:#f59e0b; color:#062922; }
+  footer { background:#062922; color:#a7f3d0; text-align:center; padding:26px 20px; font-size:14px; }
+  footer a { color:#fde68a; text-decoration:none; font-weight:700; margin:0 10px; }
+</style>
+</head>
+<body>
+  <section class="hero">
+    <div class="wrap">
+      <div class="logo-box">
+        <svg width="56" height="56" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="شعار راصد الحضور">
+          <defs><linearGradient id="lg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#147E74"/><stop offset="100%" stop-color="#0A5D49"/></linearGradient></defs>
+          <rect width="120" height="120" rx="26" fill="url(#lg)" stroke="rgba(255,255,255,0.4)" stroke-width="4"/>
+          <path d="M24 62 L44 86 C47 90 52 90 56 85 C69 66 83 47 98 31" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="74" y="70" width="7" height="16" rx="3.5" fill="#FFFFFF"/>
+          <rect x="85" y="61" width="7" height="25" rx="3.5" fill="#FFFFFF"/>
+          <rect x="96" y="51" width="7" height="35" rx="3.5" fill="#FFFFFF"/>
+        </svg>
+        <span>راصد الحضور</span>
+      </div>
+      <h1>ارصد غياب فصلك بالصوت في 3 ثوانٍ... بدون نسيان أي حصة</h1>
+      <p>إشعارات ذكية قبل انتهاء مهلة الـ 15 دقيقة، رصد صوتي وبحث سريع، ودرع أمان للحصة الأولى — يعمل محلياً على جهازك دون طلب كلمة المرور.</p>
+      <div class="cta-row">
+        <a class="btn-gold" href="#pricing">اختر باقتك الآن</a>
+        <a class="btn-outline" href="privacy.html">سياسة الخصوصية</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="section-title">لماذا يختاره المعلمون والمعلمات؟</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>إشعارات ذكية قبل الـ 15 دقيقة</h3>
+          <p>ينبّهك تلقائياً بداية كل حصة حتى لا يتحوّل رصدك إلى متأخر ولا تفوتك أي حصة.</p>
+        </div>
+        <div class="card">
+          <h3>رصد صوتي + وضع «الكل غائب»</h3>
+          <p>انطق أسماء الغائبين فقط في 3 ثوانٍ، أو فعّل الوضع العكسي لأيام ما قبل الإجازات.</p>
+        </div>
+        <div class="card">
+          <h3>درع أمان الحصة الأولى</h3>
+          <p>يراجع معك قائمة الغائبين قبل الضغط على «حفظ» لتجنّب أي إشعار غياب خاطئ لولي الأمر.</p>
+        </div>
+        <div class="card">
+          <h3>خصوصية عالية وجميع الأجهزة</h3>
+          <p>يعمل محلياً دون طلب كلمة المرور، وكود واحد يعمل على جهازين (آيفون، أندرويد، كروم وإيدج).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pricing" style="background:#edf5f3;">
+    <div class="wrap">
+      <h2 class="section-title">باقات الاشتراك عبر متجر سلة</h2>
+      <div class="pricing">
+        <div class="plan">
+          <h3>باقة السنة</h3>
+          <div class="price">29 ريال</div>
+          <ul>
+            <li>365 يوماً تبدأ من أول تفعيل</li>
+            <li>كود واحد يعمل على جهازين</li>
+            <li>تسليم فوري تلقائي عبر سلة</li>
+          </ul>
+          <a href="https://salla.sa/c.s.d/" target="_blank" rel="noopener">اطلب الآن عبر متجر سلة</a>
+        </div>
+        <div class="plan featured">
+          <div class="badge">الأكثر توفيراً ⭐</div>
+          <h3>باقة السنتين</h3>
+          <div class="old-price">58 ريال</div>
+          <div class="price">49 ريال</div>
+          <ul>
+            <li>730 يوماً (≈ 6 هللات يومياً فقط)</li>
+            <li>كود واحد يعمل على جهازين</li>
+            <li>تسليم فوري تلقائي عبر سلة</li>
+          </ul>
+          <a href="https://salla.sa/c.s.d/" target="_blank" rel="noopener">اطلب الآن عبر متجر سلة</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div>© 2026 راصد الحضور — جميع الحقوق محفوظة</div>
+      <div style="margin-top:8px;">
+        <a href="privacy.html">سياسة الخصوصية</a> |
+        <a href="mailto:a.a.a.alazeze@gmail.com">الدعم الفني والتواصل</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

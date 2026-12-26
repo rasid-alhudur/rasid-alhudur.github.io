@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الدعم الفني والتواصل — راصد الحضور | Support</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; background:#f4f8f7; color:#0f172a; font-family:'Cairo', Tahoma, "Segoe UI", Arial, sans-serif; line-height:1.85; }
+  .topbar { background: linear-gradient(145deg, #072E26 0%, #0A5D49 60%, #147E74 100%); color:#fff; padding:26px 20px; }
+  .wrap { max-width:860px; margin:0 auto; }
+  .top-row { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px; }
+  .brand { display:inline-flex; align-items:center; gap:12px; color:#fff; text-decoration:none; }
+  .brand span { font-size:22px; font-weight:800; }
+  .nav-links { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .nav-links a { color:#d1fae5; text-decoration:none; font-size:14px; font-weight:700; padding:6px 12px; border-radius:10px; border:1px solid rgba(255,255,255,0.22); }
+  .nav-links a:hover, .nav-links a.active { background:rgba(255,255,255,0.14); color:#fff; }
+  .nav-links a.en-btn { background:#f59e0b; color:#062922; border-color:#f59e0b; font-weight:800; }
+  main { max-width:860px; margin:28px auto 48px; padding:0 18px; }
+  .card { background:#fff; border:1px solid #e2e8f0; border-radius:20px; padding:26px; box-shadow:0 4px 16px rgba(15,23,42,0.04); margin-bottom:20px; }
+  h1 { color:#0A5D49; font-size:27px; margin:0 0 6px; font-weight:800; }
+  h2 { color:#0A5D49; font-size:20px; margin:0 0 14px; font-weight:800; }
+  p, li { font-size:15.5px; color:#1e293b; }
+  .meta { color:#64748b; font-size:14.5px; margin:0 0 18px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:14px; margin-top:14px; }
+  .action-box { background:#f8fafc; border:1px solid #e2e8f0; border-radius:16px; padding:18px; display:flex; flex-direction:column; justify-content:space-between; gap:12px; }
+  .action-box h3 { margin:0 0 4px; font-size:16.5px; color:#0f172a; font-weight:800; }
+  .action-box p { margin:0; font-size:14px; color:#475569; }
+  .btn { display:inline-block; text-align:center; background:#0A5D49; color:#fff; text-decoration:none; font-weight:800; font-size:14px; padding:10px 14px; border-radius:11px; }
+  .btn.gold { background:#f59e0b; color:#062922; }
+  .btn.outline { background:#fff; color:#0A5D49; border:1.5px solid #0A5D49; }
+  details { border:1px solid #e2e8f0; border-radius:14px; padding:14px 16px; margin-bottom:10px; background:#fcfdfd; }
+  summary { font-weight:800; color:#0f172a; cursor:pointer; font-size:15.5px; }
+  details p { margin:10px 0 0; font-size:14.5px; color:#334155; }
+  .delete-box { background:#fff7ed; border:1px solid #fed7aa; border-radius:16px; padding:18px 20px; }
+  .ltr { direction:ltr; unicode-bidi:isolate; }
+  .en-section { direction:ltr; text-align:left; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+  .en-section h2 { font-size:20px; }
+  .en-section ul { padding-left:20px; }
+  a.link { color:#0A5D49; font-weight:700; }
+  footer { background:#062922; color:#a7f3d0; text-align:center; padding:24px 20px; font-size:13.5px; }
+  footer a { color:#fde68a; text-decoration:none; font-weight:700; margin:0 10px; }
+  .disclaimer { margin-top:10px; padding-top:10px; border-top:1px solid rgba(167,243,208,0.18); font-size:12.5px; color:#cbd5e1; }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap top-row">
+      <a class="brand" href="index.html">
+        <svg width="42" height="42" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="شعار راصد الحضور">
+          <defs><linearGradient id="lg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#147E74"/><stop offset="100%" stop-color="#0A5D49"/></linearGradient></defs>
+          <rect width="120" height="120" rx="26" fill="url(#lg)" stroke="rgba(255,255,255,0.4)" stroke-width="4"/>
+          <path d="M24 62 L44 86 C47 90 52 90 56 85 C69 66 83 47 98 31" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="74" y="70" width="7" height="16" rx="3.5" fill="#FFFFFF"/>
+          <rect x="85" y="61" width="7" height="25" rx="3.5" fill="#FFFFFF"/>
+          <rect x="96" y="51" width="7" height="35" rx="3.5" fill="#FFFFFF"/>
+        </svg>
+        <span>راصد الحضور</span>
+      </a>
+      <nav class="nav-links" aria-label="التنقل">
+        <a href="index.html">الرئيسية</a>
+        <a href="privacy.html">الخصوصية</a>
+        <a href="terms.html">الشروط</a>
+        <a class="active" href="support.html">الدعم والتواصل</a>
+        <a class="en-btn" href="#english-support">English</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h1>مركز الدعم الفني والتواصل</h1>
+      <p class="meta">نرحّب باستفساراتك ومقترحاتك حول تطبيق الجوال وإضافة المتصفح «راصد الحضور» — متوسط الرد خلال 24 ساعة عمل.</p>
+
+      <div class="grid">
+        <div class="action-box">
+          <div>
+            <h3>الدعم الفني والاستفسارات</h3>
+            <p>للمساعدة في التفعيل، الإشعارات، الرصد الصوتي، أو الإبلاغ عن أي مشكلة تقنية.</p>
+          </div>
+          <a class="btn" href="mailto:a.a.a.alazeze@gmail.com?subject=%D8%AF%D8%B9%D9%85%20%D9%81%D9%86%D9%8A%20-%20%D8%B1%D8%A7%D8%B5%D8%AF%20%D8%A7%D9%84%D8%AD%D8%B6%D9%88%D8%B1">راسل الدعم الفني</a>
+        </div>
+
+        <div class="action-box">
+          <div>
+            <h3>نقل الكود أو فك ربط جهاز</h3>
+            <p>إذا غيّرت جوالك أو متصفحك وتحتاج إلغاء ربط جهاز قديم من كود التفعيل الخاص بك.</p>
+          </div>
+          <a class="btn gold" href="mailto:a.a.a.alazeze@gmail.com?subject=%D8%B7%D9%84%D8%A8%20%D9%81%D9%83%20%D8%B1%D8%A8%D8%B7%20%D8%AC%D9%87%D8%A7%D8%B2%20-%20%D8%B1%D8%A7%D8%B5%D8%AF%20%D8%A7%D9%84%D8%AD%D8%B6%D9%88%D8%B1&body=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%0A%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A5%D9%84%D8%BA%D8%A7%D8%A1%20%D8%B1%D8%A8%D8%B7%20%D8%A7%D9%84%D8%AC%D9%87%D8%A7%D8%B2%20%D8%A7%D9%84%D9%82%D8%AF%D9%8A%D9%85%20%D8%B9%D9%86%20%D9%83%D9%88%D8%AF%20%D8%A7%D9%84%D8%AA%D9%81%D8%B9%D9%8A%D9%84%20%D8%A7%D9%84%D8%AA%D8%A7%D9%84%D9%8A%3A%0A%D9%83%D9%88%D8%AF%20%D8%A7%D9%84%D8%AA%D9%81%D8%B9%D9%8A%D9%84%3A%20">طلب فك ربط جهاز</a>
+        </div>
+
+        <div class="action-box">
+          <div>
+            <h3>حذف البيانات المرتبطة</h3>
+            <p>لطلب حذف سجل التفعيل ومعرّف الجهاز العشوائي نهائياً من خادم التحقق.</p>
+          </div>
+          <a class="btn outline" href="#data-deletion">إجراءات حذف البيانات</a>
+        </div>
+      </div>
+
+      <p style="margin-top:18px; font-size:14.5px; color:#475569;">البريد الرسمي للدعم: <a class="link ltr" href="mailto:a.a.a.alazeze@gmail.com">a.a.a.alazeze@gmail.com</a></p>
+    </section>
+
+    <section class="card" id="faq">
+      <h2>الأسئلة الشائعة للمعلمين</h2>
+
+      <details open>
+        <summary>هل يحتاج «راصد الحضور» إلى كلمة مرور منصة مدرستي؟</summary>
+        <p>لا أبداً. أنت تسجّل الدخول بنفسك في صفحة منصة مدرستي الرسمية، ولا تطلب الأداة أو تقرأ أو تحفظ اسم المستخدم أو كلمة المرور.</p>
+      </details>
+
+      <details>
+        <summary>كم جهازاً يمكنني استخدامه بكود التفعيل الواحد؟</summary>
+        <p>يعمل كود التفعيل الواحد على جهازين كحد أقصى (مثلاً جوالك + متصفح جهازك المكتبي أو جهازك اللوحي)، وتبدأ مدة الصلاحية من لحظة أول تفعيل.</p>
+      </details>
+
+      <details>
+        <summary>كيف أجرّب التطبيق قبل إدخال كود التفعيل؟</summary>
+        <p>يوفّر التطبيق وضع تجربة تفاعلي يتيح لك استعراض خطوات الرصد الصوتي، البحث السريع، ودرع أمان الحصة الأولى على قائمة تجريبية دون الحاجة لتسجيل الدخول.</p>
+      </details>
+
+      <details>
+        <summary>كيف أوقف الإشعارات أو أحذف الحصص المضافة إلى تقويم الجوال؟</summary>
+        <p>يمكنك إيقاف التنبيهات في أي وقت من إعدادات التطبيق أو إعدادات الإشعارات في جوالك. أما الحصص التي اخترت إضافتها إلى تقويم الجوال فيمكنك تعديلها أو حذفها مباشرة من تطبيق التقويم.</p>
+      </details>
+
+      <details>
+        <summary>هل يحفظ التطبيق الغياب تلقائياً دون مراجعتي؟</summary>
+        <p>لا. يقوم «راصد الحضور» بتحديد الأسماء وتجهيز الكشف فقط، ويبقى المعلم هو من يراجع القائمة ويضغط زر «حفظ» داخل منصة مدرستي، خاصة في الحصة الأولى.</p>
+      </details>
+    </section>
+
+    <section class="card" id="data-deletion">
+      <h2>طلب حذف البيانات وإلغاء ربط الجهاز</h2>
+      <div class="delete-box">
+        <p style="margin-top:0;"><strong>1. البيانات المحفوظة على جهازك:</strong> لا يُنشئ «راصد الحضور» حساب مستخدم على خوادمنا ولا يخزّن أسماء الطلاب. يمكنك حذف جميع البيانات المحلية فوراً عبر حذف التطبيق من جوالك أو مسح بيانات الإضافة من متصفحك، كما يمكنك مسح جلسة الدخول في أي وقت من زر «إعادة الدخول» داخل التطبيق.</p>
+        <p><strong>2. سجل كود التفعيل ومعرّف الجهاز العشوائي:</strong> لحذف ربط جهازك أو إزالة سجل التحقق المرتبط بكود التفعيل من خادم التحقق نهائياً، أرسل إلينا كود التفعيل عبر البريد الإلكتروني التالي وسيتم التنفيذ خلال 48 ساعة كحد أقصى:</p>
+        <p style="margin-bottom:0;"><a class="btn" href="mailto:a.a.a.alazeze@gmail.com?subject=%D8%B7%D9%84%D8%A8%20%D8%AD%D8%B0%D9%81%20%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%20-%20%D8%B1%D8%A7%D8%B5%D8%AF%20%D8%A7%D9%84%D8%AD%D8%B6%D9%88%D8%B1&body=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%0A%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%B0%D9%81%20%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%20%D9%88%D8%A5%D9%84%D8%BA%D8%A7%D8%A1%20%D8%B1%D8%A8%D8%B7%20%D8%A7%D9%84%D8%AC%D9%87%D8%A7%D8%B2%20%D8%A7%D9%84%D9%85%D8%B1%D8%AA%D8%A8%D8%B7%20%D8%A8%D9%83%D9%88%D8%AF%20%D8%A7%D9%84%D8%AA%D9%81%D8%B9%D9%8A%D9%84%20%D8%A7%D9%84%D8%AA%D8%A7%D9%84%D9%8A%3A%0A%D9%83%D9%88%D8%AF%20%D8%A7%D9%84%D8%AA%D9%81%D8%B9%D9%8A%D9%84%3A%20">إرسال طلب حذف البيانات عبر البريد</a></p>
+      </div>
+    </section>
+
+    <section class="card en-section" id="english-support" lang="en">
+      <h2>Support &amp; Data Deletion (English)</h2>
+      <p><strong>App Name:</strong> Rasid Al-Hudur (راصد الحضور) — Independent Teacher Attendance Assistant</p>
+      <ul>
+        <li><strong>Support Email:</strong> <a class="link" href="mailto:a.a.a.alazeze@gmail.com">a.a.a.alazeze@gmail.com</a> (Response within 24 business hours).</li>
+        <li><strong>On-Device Data Deletion:</strong> The app does not create user accounts or store student PII on external servers. Uninstalling the app removes all local data immediately.</li>
+        <li><strong>Activation Record / Device Unlink Request:</strong> To unlink a device or delete the random device ID associated with your activation code from our validation sheet, email <a class="link" href="mailto:a.a.a.alazeze@gmail.com?subject=Data%20Deletion%20Request%20-%20Rasid%20Al-Hudur">a.a.a.alazeze@gmail.com</a> with your activation code. Requests are completed within 48 hours.</li>
+        <li><strong>Legal Pages:</strong> <a class="link" href="privacy.html">Privacy Policy</a> · <a class="link" href="terms.html">Terms of Use</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div>
+        <a href="index.html">الرئيسية</a>
+        <a href="privacy.html">سياسة الخصوصية</a>
+        <a href="terms.html">شروط الاستخدام</a>
+        <a href="support.html">الدعم والتواصل</a>
+      </div>
+      <div class="disclaimer">راصد الحضور أداة مستقلة وغير تابعة لوزارة التعليم أو منصة مدرستي.</div>
+    </div>
+  </footer>
+</body>
+</html>

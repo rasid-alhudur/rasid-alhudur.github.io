@@ -1,1066 +1,172 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>لوحة عمليات راصد الحضور | Operations Command Hub</title>
-  <meta name="robots" content="noindex, nofollow" />
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --emerald-deep: #0A5D49;
-      --emerald-mid: #147E74;
-      --bg-surface: #F4F7F6;
-    }
-    body {
-      font-family: 'Tajawal', 'Inter', system-ui, -apple-system, sans-serif;
-      background-color: var(--bg-surface);
-      color: #0F172A;
-    }
-    .font-mono-code {
-      font-family: 'Inter', ui-monospace, SFMono-Regular, Menlo, monospace;
-      direction: ltr;
-      unicode-bidi: isolate;
-    }
-    .glass-card {
-      background: #FFFFFF;
-      border: 1px solid #E2E8F0;
-      box-shadow: 0 2px 10px rgba(10, 93, 73, 0.04);
-    }
-    .emerald-gradient {
-      background: linear-gradient(135deg, #147E74 0%, #0A5D49 100%);
-    }
-    .tab-btn.active {
-      background-color: #0A5D49;
-      color: #FFFFFF;
-      border-color: #0A5D49;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .animate-fade { animation: fadeIn 0.25s ease-out; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>راصد الحضور — رصد الغياب بالصوت في 3 ثوانٍ</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; background:#f4f8f7; color:#0f172a; font-family:'Cairo', sans-serif; line-height:1.75; }
+  .hero { background: linear-gradient(145deg, #072E26 0%, #0A5D49 60%, #147E74 100%); color:#fff; padding:48px 20px 56px; text-align:center; }
+  .wrap { max-width:960px; margin:0 auto; }
+  .logo-box { display:inline-flex; align-items:center; gap:14px; margin-bottom:18px; }
+  .logo-box span { font-size:28px; font-weight:800; letter-spacing:-0.3px; }
+  .hero h1 { font-size:clamp(26px, 5vw, 40px); margin:8px 0 14px; font-weight:800; line-height:1.35; }
+  .hero p { font-size:17px; color:#d1fae5; max-width:680px; margin:0 auto 26px; }
+  .cta-row { display:flex; justify-content:center; gap:12px; flex-wrap:wrap; }
+  .btn-gold { background:#f59e0b; color:#062922; padding:13px 28px; border-radius:14px; font-weight:800; text-decoration:none; font-size:16px; box-shadow:0 8px 22px rgba(245,158,11,0.3); }
+  .btn-outline { border:1.5px solid rgba(255,255,255,0.45); color:#fff; padding:12px 24px; border-radius:14px; font-weight:700; text-decoration:none; font-size:15px; }
+  .section { padding:44px 20px; }
+  .section-title { text-align:center; font-size:24px; font-weight:800; color:#0A5D49; margin:0 0 28px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px; }
+  .card { background:#fff; border:1px solid #e2e8f0; border-radius:18px; padding:22px; box-shadow:0 4px 14px rgba(15,23,42,0.04); }
+  .card h3 { margin:0 0 8px; font-size:17px; color:#0f172a; font-weight:800; }
+  .card p { margin:0; font-size:14.5px; color:#475569; }
+  .pricing { display:grid; grid-template-columns:repeat(auto-fit, minmax(270px, 1fr)); gap:20px; max-width:720px; margin:0 auto; }
+  .plan { background:#fff; border:2px solid #e2e8f0; border-radius:20px; padding:26px; text-align:center; position:relative; }
+  .plan.featured { border-color:#f59e0b; box-shadow:0 12px 28px rgba(10,93,73,0.12); }
+  .badge { position:absolute; top:-13px; left:50%; transform:translateX(-50%); background:#f59e0b; color:#062922; font-size:12px; font-weight:800; padding:4px 14px; border-radius:999px; white-space:nowrap; }
+  .price { font-size:38px; font-weight:800; color:#0A5D49; margin:10px 0 4px; }
+  .old-price { text-decoration:line-through; color:#94a3b8; font-size:16px; }
+  .plan ul { list-style:none; padding:0; margin:16px 0 22px; font-size:14.5px; color:#334155; }
+  .plan li { margin:6px 0; }
+  .plan a { display:block; background:#0A5D49; color:#fff; padding:12px; border-radius:12px; text-decoration:none; font-weight:800; }
+  .plan.featured a { background:#f59e0b; color:#062922; }
+  .pay-wrap { max-width:720px; margin:24px auto 0; background:#fff; border:1px solid #d1fae5; border-radius:16px; padding:16px 18px; text-align:center; box-shadow:0 2px 10px rgba(10,93,73,0.05); }
+  .pay-title { font-size:13.5px; font-weight:800; color:#0A5D49; margin:0 0 12px; }
+  .pay-row { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:8px; }
+  .pay-pill { display:inline-flex; align-items:center; gap:6px; height:34px; padding:0 12px; border-radius:10px; background:#f8fafc; border:1px solid #e2e8f0; font-size:12.5px; font-weight:800; color:#0f172a; }
+  .pay-pill.apple { background:#0f172a; color:#fff; border-color:#0f172a; }
+  .pay-pill.gpay { background:#fff; color:#1f2937; border-color:#cbd5e1; }
+  .pay-pill.mada { background:#f0f9ff; color:#0369a1; border-color:#bae6fd; }
+  .pay-pill.tabby { background:#ecfdf5; color:#065f46; border-color:#6ee7b7; }
+  .pay-pill.tamara { background:#fff7ed; color:#9a3412; border-color:#fed7aa; }
+  .pay-pill.bank { background:#f8fafc; color:#0A5D49; border-color:#cbd5e1; }
+  .pay-note { font-size:12px; color:#64748b; margin:10px 0 0; }
+  footer { background:#062922; color:#a7f3d0; text-align:center; padding:26px 20px; font-size:14px; }
+  footer a { color:#fde68a; text-decoration:none; font-weight:700; margin:0 10px; }
+  .disclaimer { margin-top:12px; padding-top:12px; border-top:1px solid rgba(167,243,208,0.18); font-size:12.5px; color:#cbd5e1; }
+</style>
 </head>
-<body class="min-h-screen antialiased">
-
-  <!-- Toast Container -->
-  <div id="toastContainer" class="fixed bottom-4 left-4 z-50 flex flex-col gap-2 max-w-sm"></div>
-
-  <!-- Lock Screen -->
-  <div id="lockScreen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-emerald-950 via-teal-900 to-slate-900">
-    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl p-7 sm:p-8 animate-fade">
-      <div class="flex flex-col items-center text-center mb-6">
-        <!-- Official Logo #4 SVG -->
-        <svg width="64" height="64" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="shadow-md rounded-2xl mb-4" aria-label="شعار راصد الحضور">
-          <defs>
-            <linearGradient id="rasidLogoGradLock" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#147E74"/>
-              <stop offset="100%" stop-color="#0A5D49"/>
-            </linearGradient>
-          </defs>
-          <rect width="120" height="120" rx="28" fill="url(#rasidLogoGradLock)"/>
-          <path d="M24 62L45 83L96 31" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-          <rect x="61" y="79" width="8.5" height="17" rx="4.25" fill="#FFFFFF"/>
-          <rect x="75" y="70" width="8.5" height="26" rx="4.25" fill="#FFFFFF"/>
-          <rect x="89" y="59" width="8.5" height="37" rx="4.25" fill="#FFFFFF"/>
+<body>
+  <section class="hero">
+    <div class="wrap">
+      <div class="logo-box">
+        <svg width="56" height="56" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="شعار راصد الحضور">
+          <defs><linearGradient id="lg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#147E74"/><stop offset="100%" stop-color="#0A5D49"/></linearGradient></defs>
+          <rect width="120" height="120" rx="26" fill="url(#lg)" stroke="rgba(255,255,255,0.4)" stroke-width="4"/>
+          <path d="M24 62 L44 86 C47 90 52 90 56 85 C69 66 83 47 98 31" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="74" y="70" width="7" height="16" rx="3.5" fill="#FFFFFF"/>
+          <rect x="85" y="61" width="7" height="25" rx="3.5" fill="#FFFFFF"/>
+          <rect x="96" y="51" width="7" height="35" rx="3.5" fill="#FFFFFF"/>
         </svg>
-        <h1 class="text-2xl font-extrabold text-slate-900">لوحة عمليات راصد الحضور</h1>
-        <p class="text-sm text-slate-500 mt-1">إدارة أكواد سلة، المخزون، والأجهزة المرتبطة مباشرة عبر Apps Script</p>
+        <span>راصد الحضور</span>
       </div>
-
-      <form id="loginForm" class="space-y-4">
-        <div>
-          <label for="pinInput" class="block text-sm font-bold text-slate-700 mb-1.5">رمز الدخول الإداري (Admin PIN)</label>
-          <input id="pinInput" type="password" autocomplete="current-password" placeholder="أدخل الرمز المحفوظ في Google Sheets"
-            class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-100 outline-none text-base transition" />
-        </div>
-
-        <label class="flex items-center gap-2.5 text-sm text-slate-600 cursor-pointer select-none">
-          <input id="rememberCheck" type="checkbox" checked class="w-4 h-4 accent-emerald-700 rounded" />
-          <span>تذكر هذا الجهاز لمدة 7 أيام</span>
-        </label>
-
-        <div id="loginError" class="hidden text-sm text-red-700 bg-red-50 border border-red-200 rounded-xl px-3.5 py-2.5"></div>
-
-        <button id="loginBtn" type="submit"
-          class="w-full emerald-gradient hover:opacity-95 text-white font-bold py-3 rounded-xl shadow-md transition flex items-center justify-center gap-2">
-          <span>دخول إلى اللوحة الحية</span>
-        </button>
-      </form>
-
-      <div class="mt-5 pt-5 border-t border-slate-100 flex flex-col gap-2.5">
-        <button id="enterDemoBtn" type="button"
-          class="w-full py-2.5 px-4 rounded-xl border border-emerald-200 bg-emerald-50/70 hover:bg-emerald-100/70 text-emerald-900 font-bold text-sm transition">
-          فتح معاينة تفاعلية (بيانات تجريبية للتجربة الفورية)
-        </button>
-        <button id="openEndpointFromLockBtn" type="button"
-          class="text-xs text-slate-500 hover:text-emerald-800 underline text-center py-1">
-          تعديل رابط Apps Script Web App
-        </button>
+      <h1>ارصد غياب فصلك بالصوت في 3 ثوانٍ... بدون نسيان أي حصة</h1>
+      <p>إشعارات ذكية قبل انتهاء مهلة الـ 15 دقيقة، رصد صوتي وبحث سريع، ودرع أمان للحصة الأولى — خصوصية عالية دون طلب كلمة المرور.</p>
+      <div class="cta-row">
+        <a class="btn-gold" href="#pricing">اختر باقتك الآن</a>
+        <a class="btn-outline" href="privacy.html">سياسة الخصوصية</a>
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- Main Dashboard -->
-  <div id="appShell" class="hidden min-h-screen flex flex-col">
-    <!-- Top Bar -->
-    <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-3 min-w-0">
-          <svg width="38" height="38" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="rounded-xl shrink-0" aria-label="شعار راصد الحضور">
-            <defs>
-              <linearGradient id="rasidLogoGradNav" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#147E74"/>
-                <stop offset="100%" stop-color="#0A5D49"/>
-              </linearGradient>
-            </defs>
-            <rect width="120" height="120" rx="28" fill="url(#rasidLogoGradNav)"/>
-            <path d="M24 62L45 83L96 31" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-            <rect x="61" y="79" width="8.5" height="17" rx="4.25" fill="#FFFFFF"/>
-            <rect x="75" y="70" width="8.5" height="26" rx="4.25" fill="#FFFFFF"/>
-            <rect x="89" y="59" width="8.5" height="37" rx="4.25" fill="#FFFFFF"/>
-          </svg>
-          <div class="truncate">
-            <div class="flex items-center gap-2">
-              <h1 class="text-base sm:text-lg font-extrabold text-slate-900 truncate">عمليات راصد الحضور</h1>
-              <span id="modeBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">متصل حي</span>
-            </div>
-            <p id="lastUpdatedLabel" class="text-xs text-slate-500">آخر تحديث: —</p>
-          </div>
+  <section class="section">
+    <div class="wrap">
+      <h2 class="section-title">لماذا يختاره المعلمون والمعلمات؟</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>إشعارات ذكية قبل الـ 15 دقيقة</h3>
+          <p>ينبّهك تلقائياً بداية كل حصة حتى لا يتحوّل رصدك إلى متأخر ولا تفوتك أي حصة.</p>
         </div>
-
-        <div class="flex items-center gap-2">
-          <button id="refreshBtn" type="button"
-            class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold transition">
-            تحديث
-          </button>
-          <button id="settingsBtn" type="button"
-            class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold transition">
-            الإعدادات
-          </button>
-          <button id="lockBtn" type="button"
-            class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs sm:text-sm font-bold transition">
-            قفل
-          </button>
+        <div class="card">
+          <h3>رصد صوتي + وضع «الكل غائب»</h3>
+          <p>انطق أسماء الغائبين فقط في 3 ثوانٍ، أو فعّل الوضع العكسي لأيام ما قبل الإجازات.</p>
         </div>
-      </div>
-    </header>
-
-    <!-- Main Content -->
-    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6 flex-1">
-
-      <!-- Demo Mode Banner -->
-      <div id="demoBanner" class="hidden rounded-2xl bg-amber-50 border border-amber-200 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-        <div class="text-sm text-amber-900">
-          <strong>وضع المعاينة التجريبية:</strong> البيانات المعروضة محاكاة محلية لتجربة كل الأزرار. للربط المباشر بجدولك الحي، اضغط «قفل» ثم سجّل دخولك بـ Admin PIN بعد تحديث <span class="font-mono-code font-bold">Code.gs</span>.
+        <div class="card">
+          <h3>درع أمان الحصة الأولى</h3>
+          <p>يراجع معك قائمة الغائبين قبل الضغط على «حفظ» لتجنّب أي إشعار غياب خاطئ لولي الأمر.</p>
         </div>
-        <button id="switchToLiveBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition">
-          الانتقال للاتصال الحي
-        </button>
-      </div>
-
-      <!-- Low Stock Alert Banner -->
-      <div id="stockAlertBanner" class="hidden rounded-2xl bg-rose-50 border border-rose-200 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-        <div id="stockAlertText" class="text-sm font-bold text-rose-800"></div>
-        <button id="quickGoGenerateBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition">
-          توليد دفعة جديدة الآن
-        </button>
-      </div>
-
-      <!-- Navigation Tabs -->
-      <div class="flex flex-wrap gap-2">
-        <button data-tab="overview" class="tab-btn active px-4 py-2 rounded-xl border border-slate-200 bg-white text-sm font-bold text-slate-700 transition">
-          النظرة العامة والمؤشرات
-        </button>
-        <button data-tab="codes" class="tab-btn px-4 py-2 rounded-xl border border-slate-200 bg-white text-sm font-bold text-slate-700 transition">
-          إدارة الأكواد والأجهزة
-        </button>
-        <button data-tab="generate" class="tab-btn px-4 py-2 rounded-xl border border-slate-200 bg-white text-sm font-bold text-slate-700 transition">
-          توليد دفعة لسلة
-        </button>
-      </div>
-
-      <!-- TAB 1: Overview -->
-      <section id="tab-overview" class="space-y-6 animate-fade">
-        <!-- KPI Grid -->
-        <div class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3 sm:gap-4">
-          <div class="glass-card rounded-2xl p-4">
-            <p class="text-xs font-bold text-slate-500">إجمالي الأكواد</p>
-            <p id="kpiTotal" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
-            <p class="text-[11px] text-slate-400 mt-0.5">في ورقة Licenses</p>
-          </div>
-          <div class="glass-card rounded-2xl p-4">
-            <p class="text-xs font-bold text-slate-500">مفعّلة نشطة</p>
-            <p id="kpiActivated" class="text-2xl font-extrabold text-emerald-700 mt-1">0</p>
-            <p class="text-[11px] text-slate-400 mt-0.5">مرتبطة بأجهزة معلمين</p>
-          </div>
-          <div class="glass-card rounded-2xl p-4">
-            <p class="text-xs font-bold text-slate-500">مخزون باقة سنة</p>
-            <p id="kpiUnused12" class="text-2xl font-extrabold text-teal-700 mt-1">0</p>
-            <p class="text-[11px] text-slate-400 mt-0.5">29 ر.س / 12 شهراً</p>
-          </div>
-          <div class="glass-card rounded-2xl p-4">
-            <p class="text-xs font-bold text-slate-500">مخزون باقة سنتين</p>
-            <p id="kpiUnused24" class="text-2xl font-extrabold text-teal-700 mt-1">0</p>
-            <p class="text-[11px] text-slate-400 mt-0.5">49 ر.س / 24 شهراً</p>
-          </div>
-          <div class="glass-card rounded-2xl p-4">
-            <p class="text-xs font-bold text-slate-500">الإيراد التقديري</p>
-            <p id="kpiRevenue" class="text-2xl font-extrabold text-emerald-800 mt-1">0 ر.س</p>
-            <p class="text-[11px] text-slate-400 mt-0.5">للاكواد المفعّلة</p>
-          </div>
-          <div class="glass-card rounded-2xl p-4">
-            <p class="text-xs font-bold text-slate-500">تنتهي خلال 14 يوماً</p>
-            <p id="kpiExpiring" class="text-2xl font-extrabold text-amber-600 mt-1">0</p>
-            <p class="text-[11px] text-slate-400 mt-0.5">فرصة تذكير بالتجديد</p>
-          </div>
+        <div class="card">
+          <h3>خصوصية عالية وجميع الأجهزة</h3>
+          <p>دون طلب كلمة المرور أو إرسال أسماء الطلاب لخوادمنا، وكود واحد يعمل على جهازين (آيفون، أندرويد، كروم وإيدج).</p>
         </div>
-
-        <!-- Charts + Review Code -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-          <div class="glass-card rounded-2xl p-5">
-            <h2 class="text-sm font-extrabold text-slate-800 mb-3">توزيع حالة الأكواد</h2>
-            <div class="relative h-60">
-              <canvas id="statusChart"></canvas>
-            </div>
-          </div>
-
-          <div class="glass-card rounded-2xl p-5">
-            <h2 class="text-sm font-extrabold text-slate-800 mb-3">المخزون المتاح مقابل المفعّل حسب الباقة</h2>
-            <div class="relative h-60">
-              <canvas id="bundleChart"></canvas>
-            </div>
-          </div>
-
-          <div class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4">
-            <div>
-              <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 mb-2">متجر Apple و Google Play</span>
-              <h2 class="text-base font-extrabold text-slate-900">كود مراجعة المتاجر الثابت</h2>
-              <p class="text-xs text-slate-500 mt-1 leading-relaxed">
-                يعمل على أي جهاز دون مدة انتهاء ولا يستهلك خانة جهاز، مخصص لملاحظات المراجعة في App Store Connect وGoogle Play.
-              </p>
-            </div>
-
-            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center">
-              <p class="text-[11px] text-slate-500 mb-1">كود المراجعة الحالي (REVIEW)</p>
-              <p id="reviewCodeDisplay" class="font-mono-code text-lg font-extrabold text-emerald-800 tracking-wider">غير مُنشأ بعد</p>
-            </div>
-
-            <div class="flex gap-2">
-              <button id="copyReviewBtn" type="button"
-                class="flex-1 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">
-                نسخ الكود
-              </button>
-              <button id="ensureReviewBtn" type="button"
-                class="flex-1 py-2.5 rounded-xl emerald-gradient hover:opacity-95 text-white text-xs font-bold transition">
-                إنشاء / جلب الكود
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 2: Codes Management -->
-      <section id="tab-codes" class="hidden space-y-4 animate-fade">
-        <div class="glass-card rounded-2xl p-4 flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
-          <div class="flex-1 flex flex-col sm:flex-row gap-2.5">
-            <input id="searchInput" type="search" placeholder="ابحث بالكود (RASID-...) أو معرّف الجهاز..."
-              class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-700 outline-none text-sm" />
-            <select id="filterSelect" class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-bold text-slate-700 outline-none">
-              <option value="all">كل الأكواد</option>
-              <option value="activated">المفعّلة النشطة</option>
-              <option value="unused">الجاهزة للبيع (غير مفعّلة)</option>
-              <option value="expiring">تنتهي خلال 14 يوماً</option>
-              <option value="revoked">الموقوفة (REVOKED)</option>
-              <option value="review">أكواد المراجعة (REVIEW)</option>
-            </select>
-            <select id="bundleFilterSelect" class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-bold text-slate-700 outline-none">
-              <option value="all">كل الباقات</option>
-              <option value="12">باقة سنة (12 شهراً)</option>
-              <option value="24">باقة سنتين (24 شهراً)</option>
-            </select>
-          </div>
-          <button id="exportCsvBtn" type="button"
-            class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition shrink-0">
-            تصدير CSV
-          </button>
-        </div>
-
-        <div class="glass-card rounded-2xl overflow-hidden">
-          <div class="overflow-x-auto">
-            <table class="w-full text-right border-collapse text-sm">
-              <thead class="bg-slate-50 border-b border-slate-200 text-xs text-slate-600">
-                <tr>
-                  <th class="py-3 px-4 font-bold">الكود</th>
-                  <th class="py-3 px-3 font-bold">الحالة</th>
-                  <th class="py-3 px-3 font-bold">الباقة</th>
-                  <th class="py-3 px-3 font-bold">الأجهزة</th>
-                  <th class="py-3 px-3 font-bold">أول تفعيل</th>
-                  <th class="py-3 px-3 font-bold">تاريخ الانتهاء</th>
-                  <th class="py-3 px-4 font-bold text-left">إجراءات سريعة</th>
-                </tr>
-              </thead>
-              <tbody id="codesTableBody" class="divide-y divide-slate-100"></tbody>
-            </table>
-          </div>
-          <div id="emptyTableState" class="hidden py-10 text-center text-sm text-slate-500">
-            لا توجد أكواد مطابقة لخيارات البحث الحالية.
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 3: Generate Batch for Salla -->
-      <section id="tab-generate" class="hidden animate-fade">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          <div class="glass-card rounded-2xl p-6 space-y-5">
-            <div>
-              <h2 class="text-lg font-extrabold text-slate-900">توليد دفعة أكواد رقمية لسلة</h2>
-              <p class="text-xs text-slate-500 mt-1">
-                الأكواد تُضاف مباشرة إلى ورقة <span class="font-mono-code font-bold">Licenses</span>، وتبدأ مدتها من لحظة أول تفعيل للمعلم فقط.
-              </p>
-            </div>
-
-            <div class="space-y-4">
-              <div>
-                <label class="block text-sm font-bold text-slate-700 mb-2">اختر الباقة</label>
-                <div class="grid grid-cols-2 gap-3">
-                  <button type="button" data-gen-months="12"
-                    class="gen-bundle-btn active p-3.5 rounded-xl border-2 border-emerald-700 bg-emerald-50 text-right transition">
-                    <div class="text-sm font-extrabold text-emerald-900">باقة سنة (12 شهراً)</div>
-                    <div class="text-xs text-emerald-700 mt-0.5">29 ر.س • جهازين</div>
-                  </button>
-                  <button type="button" data-gen-months="24"
-                    class="gen-bundle-btn p-3.5 rounded-xl border-2 border-slate-200 bg-white text-right transition">
-                    <div class="text-sm font-extrabold text-slate-800">باقة سنتين (24 شهراً)</div>
-                    <div class="text-xs text-slate-500 mt-0.5">49 ر.س • جهازين ⭐</div>
-                  </button>
-                </div>
-              </div>
-
-              <div class="grid grid-cols-2 gap-3">
-                <div>
-                  <label for="genCountSelect" class="block text-sm font-bold text-slate-700 mb-1.5">عدد الأكواد</label>
-                  <select id="genCountSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-bold">
-                    <option value="10">10 أكواد</option>
-                    <option value="25">25 كوداً</option>
-                    <option value="50" selected>50 كوداً (موصى به)</option>
-                    <option value="100">100 كود</option>
-                  </select>
-                </div>
-                <div>
-                  <label for="genMaxDevices" class="block text-sm font-bold text-slate-700 mb-1.5">الحد الأقصى للأجهزة</label>
-                  <select id="genMaxDevices" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-bold">
-                    <option value="2" selected>جهازان (الافتراضي)</option>
-                    <option value="3">3 أجهزة (VIP)</option>
-                    <option value="1">جهاز واحد</option>
-                  </select>
-                </div>
-              </div>
-
-              <button id="generateBatchBtn" type="button"
-                class="w-full emerald-gradient hover:opacity-95 text-white font-bold py-3 rounded-xl shadow-md transition">
-                توليد الأكواد الآن
-              </button>
-            </div>
-          </div>
-
-          <div class="glass-card rounded-2xl p-6 flex flex-col">
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <div>
-                <h3 class="text-base font-extrabold text-slate-900">الأكواد الجاهزة للنسخ في سلة</h3>
-                <p id="generatedMeta" class="text-xs text-slate-500">كل سطر يمثل كوداً واحداً جاهزاً للصق في قسم «الأكواد الرقمية».</p>
-              </div>
-              <div class="flex gap-2">
-                <button id="copyGeneratedBtn" type="button"
-                  class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition">
-                  نسخ الكل
-                </button>
-                <button id="downloadGeneratedBtn" type="button"
-                  class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
-                  ملف TXT
-                </button>
-              </div>
-            </div>
-            <textarea id="generatedOutput" readonly rows="10" placeholder="ستظهر الأكواد المولّدة هنا فور الضغط على زر التوليد..."
-              class="font-mono-code w-full flex-1 p-3.5 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm text-slate-800 resize-none outline-none"></textarea>
-          </div>
-        </div>
-      </section>
-    </main>
-  </div>
-
-  <!-- Settings Modal -->
-  <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4 animate-fade">
-      <div class="flex items-center justify-between">
-        <h3 class="text-lg font-extrabold text-slate-900">إعدادات الربط المباشر</h3>
-        <button id="closeSettingsBtn" type="button" class="text-slate-400 hover:text-slate-700 font-bold text-lg px-2">✕</button>
-      </div>
-      <div>
-        <label for="endpointInput" class="block text-xs font-bold text-slate-700 mb-1.5">رابط Google Apps Script Web App</label>
-        <input id="endpointInput" type="url" dir="ltr"
-          class="font-mono-code w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs focus:border-emerald-700 outline-none" />
-        <p class="text-[11px] text-slate-500 mt-1.5">الرابط مضبوط تلقائياً على محرك «راصد الحضور» الحي الخاص بك.</p>
-      </div>
-      <div class="flex justify-end gap-2 pt-2">
-        <button id="resetEndpointBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
-          استعادة الافتراضي
-        </button>
-        <button id="saveEndpointBtn" type="button" class="px-5 py-2 rounded-xl emerald-gradient text-white text-xs font-bold">
-          حفظ الرابط
-        </button>
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- Action Confirmation Modal (Reset / Extend / Toggle) -->
-  <div id="actionModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 animate-fade">
-      <h3 id="actionModalTitle" class="text-lg font-extrabold text-slate-900">تأكيد الإجراء</h3>
-      <p id="actionModalDesc" class="text-sm text-slate-600 leading-relaxed"></p>
-      <div id="extendMonthsWrap" class="hidden">
-        <label for="extendMonthsSelect" class="block text-xs font-bold text-slate-700 mb-1.5">مدة التمديد الإضافية</label>
-        <select id="extendMonthsSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold">
-          <option value="3">3 أشهر إضافية</option>
-          <option value="6">6 أشهر إضافية</option>
-          <option value="12" selected>12 شهراً (سنة كاملة)</option>
-          <option value="24">24 شهراً (سنتان)</option>
-        </select>
+  <section class="section" id="pricing" style="background:#edf5f3;">
+    <div class="wrap">
+      <h2 class="section-title">باقات الاشتراك عبر متجر سلة</h2>
+      <div class="pricing">
+        <div class="plan">
+          <h3>باقة السنة</h3>
+          <div class="price">29 ريال</div>
+          <ul>
+            <li>365 يوماً تبدأ من أول تفعيل</li>
+            <li>كود واحد يعمل على جهازين</li>
+            <li>تسليم فوري تلقائي عبر سلة</li>
+          </ul>
+          <a href="https://salla.sa/c.s.d/" target="_blank" rel="noopener">اطلب الآن عبر متجر سلة</a>
+        </div>
+        <div class="plan featured">
+          <div class="badge">الأكثر توفيراً ⭐</div>
+          <h3>باقة السنتين</h3>
+          <div class="old-price">58 ريال</div>
+          <div class="price">49 ريال</div>
+          <ul>
+            <li>730 يوماً (≈ 6 هللات يومياً فقط)</li>
+            <li>كود واحد يعمل على جهازين</li>
+            <li>تسليم فوري تلقائي عبر سلة</li>
+          </ul>
+          <a href="https://salla.sa/c.s.d/" target="_blank" rel="noopener">اطلب الآن عبر متجر سلة</a>
+        </div>
       </div>
-      <div class="flex justify-end gap-2 pt-2">
-        <button id="cancelActionBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
-          إلغاء
-        </button>
-        <button id="confirmActionBtn" type="button" class="px-5 py-2 rounded-xl emerald-gradient text-white text-xs font-bold">
-          تأكيد التنفيذ
-        </button>
+
+      <div class="pay-wrap">
+        <p class="pay-title">خيارات دفع فورية وميسّرة عبر متجر سلة</p>
+        <div class="pay-row">
+          <span class="pay-pill apple" dir="ltr">
+            <svg width="13" height="15" viewBox="0 0 170 170" fill="currentColor" aria-hidden="true"><path d="M150.4 130.3c-2.4 5.6-5.3 10.7-8.7 15.4-4.6 6.4-8.3 10.8-11.2 13.2-4.5 4.1-9.3 6.2-14.4 6.3-3.7 0-8.1-1.1-13.3-3.2-5.2-2.1-10-3.2-14.4-3.2-4.6 0-9.5 1.1-14.8 3.2-5.3 2.1-9.5 3.2-12.8 3.3-4.9.2-9.8-1.9-14.7-6.4-3.1-2.7-7-7.3-11.7-13.9-5-7.1-9.1-15.3-12.3-24.7-3.4-10.1-5.1-19.9-5.1-29.4 0-10.9 2.7-20.3 8.1-28.1 4.2-6.1 9.8-10.9 16.7-14.4 6.9-3.5 14.3-5.3 22.3-5.4 4.4 0 10.1 1.4 17.3 4.1 7.1 2.7 11.7 4.1 13.7 4.1 1.5 0 6.5-1.6 15.1-4.8 8.1-2.9 14.9-4.1 20.5-3.6 15.2 1.2 26.6 7.2 34.2 18-13.6 8.3-20.3 19.8-20.1 34.7.1 11.6 4.3 21.2 12.6 28.9 3.7 3.5 8 6.2 12.9 8.1-1 3-2.1 5.9-3.4 8.7zM119.2 31.1c0 9-3.3 17.4-9.8 25.1-7.9 9.2-17.4 14.5-27.7 13.7-.1-1-.2-2.1-.2-3.2 0-8.6 3.7-17.8 10.4-25.4 3.3-3.8 7.5-7 12.6-9.5 5.1-2.5 9.9-3.9 14.4-4.1.2 1.2.3 2.3.3 3.4z"/></svg>
+            Apple Pay
+          </span>
+          <span class="pay-pill gpay" dir="ltr">
+            <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1C3.3 21.3 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.3 14.3c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3V6.6H1.3C.5 8.2 0 10.1 0 12s.5 3.8 1.3 5.4l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4C17.9 1.2 15.2 0 12 0 7.3 0 3.3 2.7 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9z"/></svg>
+            Google Pay
+          </span>
+          <span class="pay-pill mada">
+            <svg width="16" height="10" viewBox="0 0 24 14" aria-hidden="true"><rect x="0" y="1" width="10" height="5" rx="1.5" fill="#0284c7"/><rect x="0" y="8" width="10" height="5" rx="1.5" fill="#16a34a"/><rect x="13" y="1" width="11" height="12" rx="2" fill="#0369a1"/></svg>
+            مدى
+          </span>
+          <span class="pay-pill tabby">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M8 12h8"/></svg>
+            تابي (tabby)
+          </span>
+          <span class="pay-pill tamara">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>
+            تمارا (tamara)
+          </span>
+          <span class="pay-pill bank">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0A5D49" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18M5 10v8M9 10v8M15 10v8M19 10v8M2 18h20M12 3l9 5H3l9-5z"/></svg>
+            التحويل البنكي
+          </span>
+        </div>
+        <p class="pay-note">تفعيل فوري تلقائي للكود بعد إتمام الدفع — والمدة تبدأ من أول استخدام</p>
       </div>
     </div>
-  </div>
+  </section>
 
-  <script>
-    (function () {
-      const DEFAULT_ENDPOINT = "https://script.google.com/macros/s/AKfycbxt9wH3FYd6yrQCWH9z4rpxtmmIBUabgTWMYz0cbncfwvpqvSMHwqKczIJYyR1dOAfqQQ/exec";
-      const STORAGE_KEY_EP = "rasid_hub_endpoint_v1";
-      const STORAGE_KEY_AUTH = "rasid_hub_auth_v1";
-      const PRICE_12 = 29;
-      const PRICE_24 = 49;
-
-      const state = {
-        mode: "live", // 'live' | 'demo'
-        endpoint: DEFAULT_ENDPOINT,
-        pin: "",
-        stats: null,
-        items: [],
-        genMonths: 12,
-        pendingAction: null,
-        statusChart: null,
-        bundleChart: null
-      };
-
-      function safeGet(key) {
-        try { return localStorage.getItem(key); } catch (_) { return null; }
-      }
-      function safeSet(key, val) {
-        try { localStorage.setItem(key, val); } catch (_) {}
-      }
-      function safeDel(key) {
-        try { localStorage.removeItem(key); } catch (_) {}
-      }
-
-      function showToast(msg, type) {
-        const box = document.getElementById("toastContainer");
-        const el = document.createElement("div");
-        const colors = type === "error"
-          ? "bg-rose-700 text-white"
-          : type === "warn"
-            ? "bg-amber-600 text-white"
-            : "bg-emerald-800 text-white";
-        el.className = colors + " px-4 py-3 rounded-xl shadow-lg text-sm font-bold animate-fade";
-        el.textContent = msg;
-        box.appendChild(el);
-        setTimeout(function () { el.remove(); }, 3800);
-      }
-
-      function copyText(text) {
-        if (!text) return;
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(
-            function () { showToast("تم النسخ إلى الحافظة", "ok"); },
-            function () { fallbackCopy(text); }
-          );
-        } else {
-          fallbackCopy(text);
-        }
-      }
-
-      function fallbackCopy(text) {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.select();
-        try {
-          document.execCommand("copy");
-          showToast("تم النسخ إلى الحافظة", "ok");
-        } catch (_) {
-          showToast("تعذر النسخ التلقائي، حدّد النص وانسخه يدوياً", "warn");
-        }
-        ta.remove();
-      }
-
-      async function apiCall(payload) {
-        const res = await fetch(state.endpoint, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(Object.assign({ adminPin: state.pin }, payload))
-        });
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        return await res.json();
-      }
-
-      function makeDemoData() {
-        const items = [
-          { code: "RASID-REVW-9K4P", status: "REVIEW", maxDevices: 0, usedDevices: [], usedCount: 0, durationMonths: 12, activatedAt: "", expiresAt: "", isExpired: false, isExpiringSoon: false, termsAccepted: true },
-          { code: "RASID-8M2K-4Q7V", status: "ACTIVE", maxDevices: 2, usedDevices: ["APP-IOS-9821", "DEV-CHR-4412"], usedCount: 2, durationMonths: 24, activatedAt: "2026-12-10", expiresAt: "2028-12-10", isExpired: false, isExpiringSoon: false, termsAccepted: true },
-          { code: "RASID-3P9X-7N5L", status: "ACTIVE", maxDevices: 2, usedDevices: ["DEV-EDG-7720"], usedCount: 1, durationMonths: 12, activatedAt: "2026-12-18", expiresAt: "2027-12-18", isExpired: false, isExpiringSoon: false, termsAccepted: true },
-          { code: "RASID-6H4R-2W8T", status: "ACTIVE", maxDevices: 2, usedDevices: ["APP-AND-3109"], usedCount: 1, durationMonths: 12, activatedAt: "2025-12-30", expiresAt: "2026-12-30", isExpired: false, isExpiringSoon: true, termsAccepted: true },
-          { code: "RASID-5C8D-9F3B", status: "ACTIVE", maxDevices: 2, usedDevices: ["APP-IOS-1104", "DEV-CHR-2201"], usedCount: 2, durationMonths: 24, activatedAt: "2026-12-22", expiresAt: "2028-12-22", isExpired: false, isExpiringSoon: false, termsAccepted: true },
-          { code: "RASID-7V2J-6Y9M", status: "REVOKED", maxDevices: 2, usedDevices: ["DEV-CHR-1188"], usedCount: 1, durationMonths: 12, activatedAt: "2026-11-05", expiresAt: "2027-11-05", isExpired: false, isExpiringSoon: false, termsAccepted: true }
-        ];
-        for (let i = 1; i <= 12; i++) {
-          items.push({
-            code: "RASID-Y1" + String(i).padStart(2, "0") + "-K8P" + (i % 9),
-            status: "ACTIVE", maxDevices: 2, usedDevices: [], usedCount: 0,
-            durationMonths: 12, activatedAt: "", expiresAt: "", isExpired: false, isExpiringSoon: false, termsAccepted: false
-          });
-        }
-        for (let j = 1; j <= 18; j++) {
-          items.push({
-            code: "RASID-Y2" + String(j).padStart(2, "0") + "-M4R" + (j % 9),
-            status: "ACTIVE", maxDevices: 2, usedDevices: [], usedCount: 0,
-            durationMonths: 24, activatedAt: "", expiresAt: "", isExpired: false, isExpiringSoon: false, termsAccepted: false
-          });
-        }
-        return items;
-      }
-
-      function computeStatsFromItems(items) {
-        let total = items.length, activated = 0, unused12 = 0, unused24 = 0, revoked = 0, expired = 0, expiringSoon = 0, estRevenueSar = 0;
-        const reviewCodes = [];
-        items.forEach(function (it) {
-          if (it.status === "REVIEW") reviewCodes.push(it.code);
-          else if (it.status === "REVOKED") revoked++;
-          else if (it.isExpired) expired++;
-          else if (it.activatedAt || it.usedCount > 0) {
-            activated++;
-            estRevenueSar += it.durationMonths >= 24 ? PRICE_24 : PRICE_12;
-            if (it.isExpiringSoon) expiringSoon++;
-          } else {
-            if (it.durationMonths >= 24) unused24++;
-            else unused12++;
-          }
-        });
-        return { total, activated, unused12, unused24, revoked, expired, expiringSoon, estRevenueSar, lowStockThreshold: 15, reviewCodes };
-      }
-
-      function renderAll() {
-        const s = state.stats;
-        if (!s) return;
-
-        document.getElementById("kpiTotal").textContent = s.total;
-        document.getElementById("kpiActivated").textContent = s.activated;
-        document.getElementById("kpiUnused12").textContent = s.unused12;
-        document.getElementById("kpiUnused24").textContent = s.unused24;
-        document.getElementById("kpiRevenue").textContent = s.estRevenueSar.toLocaleString("en-US") + " ر.س";
-        document.getElementById("kpiExpiring").textContent = s.expiringSoon;
-
-        // Low stock alert
-        const alerts = [];
-        if (s.unused12 < s.lowStockThreshold) alerts.push("باقة سنة متبقٍ بها " + s.unused12 + " كود فقط");
-        if (s.unused24 < s.lowStockThreshold) alerts.push("باقة سنتين متبقٍ بها " + s.unused24 + " كود فقط");
-        const alertBanner = document.getElementById("stockAlertBanner");
-        if (alerts.length) {
-          document.getElementById("stockAlertText").textContent = "تنبيه انخفاض المخزون في سلة: " + alerts.join(" • ");
-          alertBanner.classList.remove("hidden");
-        } else {
-          alertBanner.classList.add("hidden");
-        }
-
-        // Review code display
-        const revEl = document.getElementById("reviewCodeDisplay");
-        revEl.textContent = (s.reviewCodes && s.reviewCodes.length) ? s.reviewCodes[0] : "غير مُنشأ بعد";
-
-        renderCharts(s);
-        renderTable();
-      }
-
-      function renderCharts(s) {
-        if (typeof Chart === "undefined") return;
-        const ctx1 = document.getElementById("statusChart").getContext("2d");
-        if (state.statusChart) state.statusChart.destroy();
-        state.statusChart = new Chart(ctx1, {
-          type: "doughnut",
-          data: {
-            labels: ["مفعّل نشط", "متاح (سنة)", "متاح (سنتين)", "موقوف / منتهٍ"],
-            datasets: [{
-              data: [s.activated, s.unused12, s.unused24, s.revoked + s.expired],
-              backgroundColor: ["#0A5D49", "#14B8A6", "#0D9488", "#E11D48"],
-              borderWidth: 0
-            }]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: { legend: { position: "bottom", labels: { font: { family: "Tajawal", size: 12 } } } }
-          }
-        });
-
-        let act12 = 0, act24 = 0;
-        state.items.forEach(function (it) {
-          if (it.status === "ACTIVE" && !it.isExpired && (it.activatedAt || it.usedCount > 0)) {
-            if (it.durationMonths >= 24) act24++; else act12++;
-          }
-        });
-
-        const ctx2 = document.getElementById("bundleChart").getContext("2d");
-        if (state.bundleChart) state.bundleChart.destroy();
-        state.bundleChart = new Chart(ctx2, {
-          type: "bar",
-          data: {
-            labels: ["باقة سنة (29 ر.س)", "باقة سنتين (49 ر.س)"],
-            datasets: [
-              { label: "مخزون جاهز لسلة", data: [s.unused12, s.unused24], backgroundColor: "#147E74", borderRadius: 8 },
-              { label: "مفعّل حالياً", data: [act12, act24], backgroundColor: "#0A5D49", borderRadius: 8 }
-            ]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            scales: { y: { beginAtZero: true, ticks: { precision: 0 } } },
-            plugins: { legend: { position: "bottom", labels: { font: { family: "Tajawal", size: 12 } } } }
-          }
-        });
-      }
-
-      function renderTable() {
-        const q = document.getElementById("searchInput").value.trim().toUpperCase();
-        const fStatus = document.getElementById("filterSelect").value;
-        const fBundle = document.getElementById("bundleFilterSelect").value;
-
-        const filtered = state.items.filter(function (it) {
-          if (q) {
-            const hay = (it.code + " " + (it.usedDevices || []).join(" ")).toUpperCase();
-            if (hay.indexOf(q) === -1) return false;
-          }
-          if (fBundle === "12" && it.durationMonths >= 24) return false;
-          if (fBundle === "24" && it.durationMonths < 24) return false;
-
-          if (fStatus === "activated" && !(it.status === "ACTIVE" && !it.isExpired && (it.activatedAt || it.usedCount > 0))) return false;
-          if (fStatus === "unused" && !(it.status === "ACTIVE" && !it.activatedAt && it.usedCount === 0)) return false;
-          if (fStatus === "expiring" && !it.isExpiringSoon) return false;
-          if (fStatus === "revoked" && it.status !== "REVOKED") return false;
-          if (fStatus === "review" && it.status !== "REVIEW") return false;
-          return true;
-        });
-
-        const tbody = document.getElementById("codesTableBody");
-        const empty = document.getElementById("emptyTableState");
-        tbody.innerHTML = "";
-
-        if (!filtered.length) {
-          empty.classList.remove("hidden");
-          return;
-        }
-        empty.classList.add("hidden");
-
-        filtered.slice(0, 200).forEach(function (it) {
-          const tr = document.createElement("tr");
-          tr.className = "hover:bg-slate-50/80 transition";
-
-          let badgeHtml = "";
-          if (it.status === "REVIEW") badgeHtml = '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800">مراجعة</span>';
-          else if (it.status === "REVOKED") badgeHtml = '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800">موقوف</span>';
-          else if (it.isExpired) badgeHtml = '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-200 text-slate-700">منتهٍ</span>';
-          else if (it.isExpiringSoon) badgeHtml = '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">قرب الانتهاء</span>';
-          else if (it.activatedAt || it.usedCount > 0) badgeHtml = '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">مفعّل</span>';
-          else badgeHtml = '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-teal-50 text-teal-800 border border-teal-200">جاهز للبيع</span>';
-
-          const bundleLabel = it.status === "REVIEW" ? "غير محدود" : (it.durationMonths >= 24 ? "سنتان (24 ش)" : "سنة (12 ش)");
-          const devicesLabel = it.status === "REVIEW" ? "∞" : (it.usedCount + " / " + it.maxDevices);
-
-          tr.innerHTML =
-            '<td class="py-3 px-4 font-mono-code font-bold text-slate-900">' + it.code + '</td>' +
-            '<td class="py-3 px-3">' + badgeHtml + '</td>' +
-            '<td class="py-3 px-3 text-xs font-bold text-slate-700">' + bundleLabel + '</td>' +
-            '<td class="py-3 px-3 text-xs font-bold text-slate-700">' + devicesLabel + '</td>' +
-            '<td class="py-3 px-3 text-xs text-slate-500 font-mono-code">' + (it.activatedAt || "—") + '</td>' +
-            '<td class="py-3 px-3 text-xs text-slate-500 font-mono-code">' + (it.expiresAt || "—") + '</td>' +
-            '<td class="py-3 px-4 text-left whitespace-nowrap">' +
-              '<div class="inline-flex gap-1.5">' +
-                '<button data-act="copy" data-code="' + it.code + '" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">نسخ</button>' +
-                (it.status !== "REVIEW" ? '<button data-act="reset" data-code="' + it.code + '" class="px-2.5 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs font-bold">تصفير</button>' : '') +
-                (it.status !== "REVIEW" ? '<button data-act="extend" data-code="' + it.code + '" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold">تمديد</button>' : '') +
-                '<button data-act="toggle" data-code="' + it.code + '" class="px-2.5 py-1 rounded-lg ' + (it.status === "REVOKED" ? 'bg-emerald-600 text-white' : 'bg-rose-50 hover:bg-rose-100 text-rose-700') + ' text-xs font-bold">' + (it.status === "REVOKED" ? 'تفعيل' : 'إيقاف') + '</button>' +
-              '</div>' +
-            '</td>';
-          tbody.appendChild(tr);
-        });
-      }
-
-      async function loadDashboardData() {
-        const refreshBtn = document.getElementById("refreshBtn");
-        refreshBtn.disabled = true;
-        refreshBtn.textContent = "جاري التحديث...";
-        try {
-          if (state.mode === "demo") {
-            if (!state.items.length) state.items = makeDemoData();
-            state.stats = computeStatsFromItems(state.items);
-            document.getElementById("lastUpdatedLabel").textContent = "آخر تحديث: الآن (وضع محاكاة)";
-            renderAll();
-            return;
-          }
-          const res = await apiCall({ action: "admin_list" });
-          if (!res.ok) {
-            showToast(res.message || "تعذر جلب البيانات من Apps Script", "error");
-            return;
-          }
-          state.items = res.items || [];
-          state.stats = res.stats;
-          document.getElementById("lastUpdatedLabel").textContent = "آخر تحديث: " + (res.updatedAt || "الآن");
-          renderAll();
-        } catch (err) {
-          showToast("تعذر الاتصال بـ Apps Script. تأكد من نشر النسخة الجديدة من Code.gs.", "error");
-        } finally {
-          refreshBtn.disabled = false;
-          refreshBtn.textContent = "تحديث";
-        }
-      }
-
-      function enterShell(mode) {
-        state.mode = mode;
-        document.getElementById("lockScreen").classList.add("hidden");
-        document.getElementById("appShell").classList.remove("hidden");
-        const badge = document.getElementById("modeBadge");
-        const banner = document.getElementById("demoBanner");
-        if (mode === "demo") {
-          badge.textContent = "معاينة تجريبية";
-          badge.className = "text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800";
-          banner.classList.remove("hidden");
-        } else {
-          badge.textContent = "متصل حي";
-          badge.className = "text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800";
-          banner.classList.add("hidden");
-        }
-        loadDashboardData();
-      }
-
-      function lockOut() {
-        state.pin = "";
-        safeDel(STORAGE_KEY_AUTH);
-        document.getElementById("appShell").classList.add("hidden");
-        document.getElementById("lockScreen").classList.remove("hidden");
-        document.getElementById("pinInput").value = "";
-        document.getElementById("loginError").classList.add("hidden");
-      }
-
-      function switchTab(tabName) {
-        document.querySelectorAll(".tab-btn").forEach(function (b) {
-          b.classList.toggle("active", b.dataset.tab === tabName);
-        });
-        ["overview", "codes", "generate"].forEach(function (t) {
-          document.getElementById("tab-" + t).classList.toggle("hidden", t !== tabName);
-        });
-      }
-
-      function openActionModal(act, code) {
-        state.pendingAction = { act: act, code: code };
-        const titleEl = document.getElementById("actionModalTitle");
-        const descEl = document.getElementById("actionModalDesc");
-        const extWrap = document.getElementById("extendMonthsWrap");
-        extWrap.classList.add("hidden");
-
-        if (act === "reset") {
-          titleEl.textContent = "تصفير الأجهزة المرتبطة";
-          descEl.textContent = "سيتم مسح معرّفات الأجهزة المرتبطة بالكود " + code + " ليتمكن المعلم من إعادة تفعيله على جهازه الجديد فوراً.";
-        } else if (act === "toggle") {
-          const item = state.items.find(function (x) { return x.code === code; });
-          const isRevoked = item && item.status === "REVOKED";
-          titleEl.textContent = isRevoked ? "إعادة تفعيل الكود" : "إيقاف الكود";
-          descEl.textContent = isRevoked
-            ? "سيتم إعادة حالة الكود " + code + " إلى ACTIVE فوراً."
-            : "سيتم تحويل الكود " + code + " إلى REVOKED ومنع تفعيله مجدداً.";
-        } else if (act === "extend") {
-          titleEl.textContent = "تمديد صلاحية الاشتراك";
-          descEl.textContent = "اختر المدة الإضافية التي سيتم إضافتها لتاريخ انتهاء الكود " + code + ":";
-          extWrap.classList.remove("hidden");
-        }
-        document.getElementById("actionModal").classList.remove("hidden");
-      }
-
-      async function executePendingAction() {
-        const p = state.pendingAction;
-        if (!p) return;
-        document.getElementById("actionModal").classList.add("hidden");
-
-        if (state.mode === "demo") {
-          const it = state.items.find(function (x) { return x.code === p.code; });
-          if (!it) return;
-          if (p.act === "reset") {
-            it.usedDevices = [];
-            it.usedCount = 0;
-            showToast("تم تصفير أجهزة الكود " + p.code + " (محاكاة)", "ok");
-          } else if (p.act === "toggle") {
-            it.status = it.status === "REVOKED" ? "ACTIVE" : "REVOKED";
-            showToast("تم تحديث حالة الكود " + p.code + " إلى " + it.status, "ok");
-          } else if (p.act === "extend") {
-            const addM = Number(document.getElementById("extendMonthsSelect").value) || 12;
-            const d = it.expiresAt ? new Date(it.expiresAt) : new Date();
-            d.setMonth(d.getMonth() + addM);
-            it.expiresAt = d.toISOString().slice(0, 10);
-            it.isExpired = false;
-            it.isExpiringSoon = false;
-            showToast("تم تمديد الكود " + p.code + " حتى " + it.expiresAt, "ok");
-          }
-          state.stats = computeStatsFromItems(state.items);
-          renderAll();
-          return;
-        }
-
-        try {
-          let payload = { code: p.code };
-          if (p.act === "reset") payload.action = "admin_reset_devices";
-          else if (p.act === "toggle") payload.action = "admin_toggle_status";
-          else if (p.act === "extend") {
-            payload.action = "admin_extend";
-            payload.addMonths = Number(document.getElementById("extendMonthsSelect").value) || 12;
-          }
-          const res = await apiCall(payload);
-          if (!res.ok) { showToast(res.message || "فشل تنفيذ الإجراء", "error"); return; }
-          showToast(res.message || "تم التنفيذ بنجاح", "ok");
-          loadDashboardData();
-        } catch (_) {
-          showToast("تعذر الاتصال بالخادم لتنفيذ الإجراء", "error");
-        }
-      }
-
-      // Event Wiring
-      document.getElementById("loginForm").addEventListener("submit", async function (e) {
-        e.preventDefault();
-        const pin = document.getElementById("pinInput").value.trim();
-        const errBox = document.getElementById("loginError");
-        errBox.classList.add("hidden");
-        if (!pin) {
-          errBox.textContent = "يرجى إدخال رمز الدخول الإداري.";
-          errBox.classList.remove("hidden");
-          return;
-        }
-        const btn = document.getElementById("loginBtn");
-        btn.disabled = true;
-        btn.textContent = "جاري التحقق...";
-        state.pin = pin;
-        try {
-          const res = await apiCall({ action: "admin_ping" });
-          if (!res.ok) {
-            errBox.textContent = res.message || "رمز الدخول غير صحيح.";
-            errBox.classList.remove("hidden");
-            return;
-          }
-          if (document.getElementById("rememberCheck").checked) {
-            safeSet(STORAGE_KEY_AUTH, JSON.stringify({ pin: pin, exp: Date.now() + 7 * 86400000 }));
-          }
-          enterShell("live");
-        } catch (_) {
-          errBox.textContent = "تعذر الاتصال برابط Apps Script. تأكد من نشر النسخة المحدثة من Code.gs أو جرّب وضع المعاينة التجريبية.";
-          errBox.classList.remove("hidden");
-        } finally {
-          btn.disabled = false;
-          btn.textContent = "دخول إلى اللوحة الحية";
-        }
-      });
-
-      document.getElementById("enterDemoBtn").addEventListener("click", function () { enterShell("demo"); });
-      document.getElementById("switchToLiveBtn").addEventListener("click", lockOut);
-      document.getElementById("lockBtn").addEventListener("click", lockOut);
-      document.getElementById("refreshBtn").addEventListener("click", loadDashboardData);
-      document.getElementById("quickGoGenerateBtn").addEventListener("click", function () { switchTab("generate"); });
-
-      document.querySelectorAll(".tab-btn").forEach(function (btn) {
-        btn.addEventListener("click", function () { switchTab(btn.dataset.tab); });
-      });
-
-      document.getElementById("searchInput").addEventListener("input", renderTable);
-      document.getElementById("filterSelect").addEventListener("change", renderTable);
-      document.getElementById("bundleFilterSelect").addEventListener("change", renderTable);
-
-      document.getElementById("codesTableBody").addEventListener("click", function (e) {
-        const btn = e.target.closest("button[data-act]");
-        if (!btn) return;
-        const act = btn.dataset.act;
-        const code = btn.dataset.code;
-        if (act === "copy") copyText(code);
-        else openActionModal(act, code);
-      });
-
-      document.getElementById("cancelActionBtn").addEventListener("click", function () {
-        document.getElementById("actionModal").classList.add("hidden");
-      });
-      document.getElementById("confirmActionBtn").addEventListener("click", executePendingAction);
-
-      // Bundle selector in Generate tab
-      document.querySelectorAll(".gen-bundle-btn").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          state.genMonths = Number(btn.dataset.genMonths) || 12;
-          document.querySelectorAll(".gen-bundle-btn").forEach(function (b) {
-            const active = b === btn;
-            b.classList.toggle("border-emerald-700", active);
-            b.classList.toggle("bg-emerald-50", active);
-            b.classList.toggle("border-slate-200", !active);
-            b.classList.toggle("bg-white", !active);
-          });
-        });
-      });
-
-      document.getElementById("generateBatchBtn").addEventListener("click", async function () {
-        const count = Number(document.getElementById("genCountSelect").value) || 50;
-        const maxDevices = Number(document.getElementById("genMaxDevices").value) || 2;
-        const btn = document.getElementById("generateBatchBtn");
-        btn.disabled = true;
-        btn.textContent = "جاري توليد الأكواد...";
-        try {
-          let codes = [];
-          if (state.mode === "demo") {
-            const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-            const rp = function (n) { let s = ""; for (let i = 0; i < n; i++) s += chars[Math.floor(Math.random() * chars.length)]; return s; };
-            for (let i = 0; i < count; i++) {
-              const c = "RASID-" + rp(4) + "-" + rp(4);
-              codes.push(c);
-              state.items.unshift({
-                code: c, status: "ACTIVE", maxDevices: maxDevices, usedDevices: [], usedCount: 0,
-                durationMonths: state.genMonths, activatedAt: "", expiresAt: "", isExpired: false, isExpiringSoon: false, termsAccepted: false
-              });
-            }
-            state.stats = computeStatsFromItems(state.items);
-            renderAll();
-          } else {
-            const res = await apiCall({ action: "admin_generate", count: count, months: state.genMonths, maxDevices: maxDevices });
-            if (!res.ok) { showToast(res.message || "فشل توليد الأكواد", "error"); return; }
-            codes = res.generated || [];
-            loadDashboardData();
-          }
-          document.getElementById("generatedOutput").value = codes.join("\n");
-          document.getElementById("generatedMeta").textContent = "تم توليد " + codes.length + " كود (" + (state.genMonths === 24 ? "باقة سنتين" : "باقة سنة") + ") جاهزة للصق في سلة.";
-          showToast("تم توليد " + codes.length + " كود بنجاح", "ok");
-        } catch (_) {
-          showToast("تعذر توليد الأكواد عبر الخادم", "error");
-        } finally {
-          btn.disabled = false;
-          btn.textContent = "توليد الأكواد الآن";
-        }
-      });
-
-      document.getElementById("copyGeneratedBtn").addEventListener("click", function () {
-        const val = document.getElementById("generatedOutput").value.trim();
-        if (!val) { showToast("ولّد دفعة أكواد أولاً", "warn"); return; }
-        copyText(val);
-      });
-
-      document.getElementById("downloadGeneratedBtn").addEventListener("click", function () {
-        const val = document.getElementById("generatedOutput").value.trim();
-        if (!val) { showToast("ولّد دفعة أكواد أولاً", "warn"); return; }
-        const blob = new Blob([val], { type: "text/plain;charset=utf-8" });
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
-        a.download = "rasid-salla-codes-" + state.genMonths + "m.txt";
-        a.click();
-        URL.revokeObjectURL(a.href);
-      });
-
-      document.getElementById("copyReviewBtn").addEventListener("click", function () {
-        const txt = document.getElementById("reviewCodeDisplay").textContent.trim();
-        if (!txt || txt.indexOf("RASID-") !== 0) { showToast("لا يوجد كود مراجعة بعد", "warn"); return; }
-        copyText(txt);
-      });
-
-      document.getElementById("ensureReviewBtn").addEventListener("click", async function () {
-        if (state.mode === "demo") {
-          const existing = state.items.find(function (x) { return x.status === "REVIEW"; });
-          if (existing) { showToast("كود المراجعة جاهز: " + existing.code, "ok"); return; }
-          const c = "RASID-REVW-4X9M";
-          state.items.unshift({ code: c, status: "REVIEW", maxDevices: 0, usedDevices: [], usedCount: 0, durationMonths: 12, activatedAt: "", expiresAt: "", isExpired: false, isExpiringSoon: false, termsAccepted: false });
-          state.stats = computeStatsFromItems(state.items);
-          renderAll();
-          showToast("تم إنشاء كود المراجعة: " + c, "ok");
-          return;
-        }
-        try {
-          const res = await apiCall({ action: "admin_review_code" });
-          if (!res.ok) { showToast(res.message || "تعذر إنشاء كود المراجعة", "error"); return; }
-          showToast((res.created ? "تم إنشاء كود المراجعة: " : "كود المراجعة الحالي: ") + res.code, "ok");
-          loadDashboardData();
-        } catch (_) {
-          showToast("تعذر الاتصال بالخادم", "error");
-        }
-      });
-
-      document.getElementById("exportCsvBtn").addEventListener("click", function () {
-        if (!state.items.length) { showToast("لا توجد بيانات للتصدير", "warn"); return; }
-        const headers = ["Code", "Status", "DurationMonths", "UsedCount", "MaxDevices", "ActivatedAt", "ExpiresAt"];
-        const rows = [headers.join(",")].concat(state.items.map(function (it) {
-          return [it.code, it.status, it.durationMonths, it.usedCount, it.maxDevices, it.activatedAt, it.expiresAt].join(",");
-        }));
-        const blob = new Blob(["\uFEFF" + rows.join("\n")], { type: "text/csv;charset=utf-8" });
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
-        a.download = "rasid-licenses-backup.csv";
-        a.click();
-        URL.revokeObjectURL(a.href);
-        showToast("تم تصدير النسخة الاحتياطية CSV", "ok");
-      });
-
-      // Settings Modal
-      function openSettings() {
-        document.getElementById("endpointInput").value = state.endpoint;
-        document.getElementById("settingsModal").classList.remove("hidden");
-      }
-      document.getElementById("settingsBtn").addEventListener("click", openSettings);
-      document.getElementById("openEndpointFromLockBtn").addEventListener("click", openSettings);
-      document.getElementById("closeSettingsBtn").addEventListener("click", function () {
-        document.getElementById("settingsModal").classList.add("hidden");
-      });
-      document.getElementById("resetEndpointBtn").addEventListener("click", function () {
-        document.getElementById("endpointInput").value = DEFAULT_ENDPOINT;
-      });
-      document.getElementById("saveEndpointBtn").addEventListener("click", function () {
-        const val = document.getElementById("endpointInput").value.trim();
-        if (!val.startsWith("https://")) { showToast("يجب أن يبدأ الرابط بـ https://", "error"); return; }
-        state.endpoint = val;
-        safeSet(STORAGE_KEY_EP, val);
-        document.getElementById("settingsModal").classList.add("hidden");
-        showToast("تم حفظ رابط Apps Script", "ok");
-      });
-
-      // Init
-      const savedEp = safeGet(STORAGE_KEY_EP);
-      if (savedEp && savedEp.startsWith("https://")) state.endpoint = savedEp;
-
-      const savedAuth = safeGet(STORAGE_KEY_AUTH);
-      if (savedAuth) {
-        try {
-          const parsed = JSON.parse(savedAuth);
-          if (parsed && parsed.pin && parsed.exp > Date.now()) {
-            state.pin = parsed.pin;
-            enterShell("live");
-          }
-        } catch (_) {}
-      }
-    })();
-  </script>
+  <footer>
+    <div class="wrap">
+      <div>© 2026 راصد الحضور — جميع الحقوق محفوظة</div>
+      <div style="margin-top:8px;">
+        <a href="privacy.html">سياسة الخصوصية</a> |
+        <a href="terms.html">الشروط والأحكام</a> |
+        <a href="support.html">الدعم الفني والتواصل</a>
+      </div>
+      <div class="disclaimer">راصد الحضور أداة مستقلة وغير تابعة لوزارة التعليم أو منصة مدرستي.</div>
+    </div>
+  </footer>
 </body>
 </html>
